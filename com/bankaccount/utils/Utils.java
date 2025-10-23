@@ -1,31 +1,38 @@
+// Utils.java
 package com.bankaccount.utils;
 
 import java.util.Map;
 import java.util.Scanner;
 
 public class Utils {
-    /*
-     * utils do scanner 
-     */
-    // Shared Scanner for System.in. Do NOT close this scanner because it will
-    // also close System.in for the entire JVM. Use explicit Scanner instances
-    // only when you manage their lifecycle.
     private static final Scanner sharedScanner = new Scanner(System.in);
 
     public static Scanner startScanner() {
-        // Return the shared scanner backed by System.in. Do not close it.
+        /*
+         * Inicia um scanner para leitura de dados do console
+         * @params: Nenhum
+         * @returns: Scanner aberto para leitura
+         */
         return sharedScanner;
     }
 
     public static void closeScanner(Scanner scanner) {
-        // Avoid closing the shared scanner (which would close System.in).
+        /*
+         * Fecha o scanner fornecido
+         * @params: Scanner scanner - Scanner a ser fechado
+         * @returns: Nenhum
+         */
         if (scanner != null && scanner != sharedScanner) {
             scanner.close();
         }
     }
 
     public static String readLine() {
-        // Read a full line from the shared scanner without closing System.in.
+        /*
+         * Lê uma linha no console - Usa o scanner compartilhado
+         * @Params: Nenhum
+         * @Return: String com toda a linha lida
+         */
         return sharedScanner.nextLine();
     }
     /*
@@ -73,7 +80,7 @@ public class Utils {
         println("[1] Se cadastrar");
         println("[2] Depositar");
         println("[3] Efetuar saque");
-        println("[4] Simular rendimentos");
+        println("[4] Consultar saldo");
         print("@ ");
     } 
     public static void clearConsole() {
